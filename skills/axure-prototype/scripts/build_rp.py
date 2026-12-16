@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""按已确认的页面描述新建单页 Axure RP 11 文件。仅处理随附模板。"""
+"""Build a new single-page Axure project from the bundled template."""
 import argparse
 import base64
 import gzip
@@ -29,7 +29,7 @@ def real(n):
 
 def color(value):
     if not isinstance(value, str) or not re.fullmatch(r'#?[A-Fa-f0-9]{6}', value):
-        raise ValueError('颜色必须是六位十六进制色值')
+        raise ValueError('Expected a six-digit hex color')
     return pair(5, 0xff000000 | int(value.lstrip('#'), 16))
 
 
@@ -47,7 +47,7 @@ def length(raw):
 
 def number(n, positive=False):
     if type(n) not in (float, int) or not math.isfinite(n) or n < 0 or (positive and n == 0):
-        raise ValueError('请检查坐标、尺寸或字号')
+        raise ValueError('Check position, dimensions and font size')
     return float(n)
 
 
@@ -68,7 +68,7 @@ class Page:
 
     def text(self, value):
         if not isinstance(value, str) or '\x00' in value:
-            raise ValueError('元件内容必须为字符串')
+            raise ValueError('Expected a string')
         if value not in self.names:
             self.names.append(value)
         return pair(8, self.names.index(value) + 1)
@@ -88,7 +88,7 @@ class Page:
         x, y, w, h = xywh
         png = (self.folder / source).read_bytes()
         if not png.startswith(b'\x89PNG\r\n\x1a\n') or b'IEND' not in png[-12:]:
-            raise ValueError('图片须为有效的本地 PNG 文件')
+            raise ValueError('Expected a local PNG file')
         obj = {
             'name-block': {'*type': 'text-block', 'text': '', 'property-dictionary': {
                 'type': 'label', 'diagram-object-id': pair(17, uid), 'parent-diagram-id': pair(17, 4)}},
@@ -98,13 +98,13 @@ class Page:
             'AutoFitHeight': False, 'AutoFitWidth': False,
             'PreserveCornersRectangle': dict(X=0., Y=0., Width=0., Height=0.), 'fit-to-image': False}
         header = pair(9, uid) + self.text('Axure:DiagramObject:ImageBox')[4:] + self.encode(obj)
-        # 哈希仅用于 Axure 图片资源标识。
+        # Resource identifier only.
         digest = base64.b64encode(hashlib.md5(png).digest()).decode()
         properties = [
             prop(105, self.encode(dict(Width=w, Height=h))), prop(101, self.encode(dict(X=x, Y=y))),
             prop(27, self.encode({'Stream': integer(4) + length(png), 'Extension': '.png', 'Hash': digest}))]
         body = {'LibraryId': pair(17, 3), 'LibraryName': '',
-                'MatchInfo': {'LibraryId': pair(17, 8), 'LibraryName': 'Default', 'Id': pair(17, 3), 'Name': '图片'},
+                'MatchInfo': {'LibraryId': pair(17, 8), 'LibraryName': 'Default', 'Id': pair(17, 3), 'Name': 'Image'},
                 'LegacyName': '', 'style-name': 'MyStyle', 'Id': pair(17, sid),
                 'PropList': pair(2, len(properties)) + b''.join(properties),
                 'Capabilities': integer(29) + bytes.fromhex('bf7e1effff6de575'), 'All': False}
@@ -114,12 +114,12 @@ class Page:
         kind = spec.get('type')
         allowed = {'box': {'text', 'bold'}, 'field': {'hint'}, 'image': {'src'}}
         if kind not in allowed:
-            raise ValueError('支持的元件类型为 box、field、image')
+            raise ValueError('Unsupported widget type')
         keys = {'type', 'x', 'y', 'w', 'h'} | allowed[kind]
         if kind != 'image':
             keys.update(['fg', 'bg', 'line', 'size'])
         if set(spec) - keys:
-            raise ValueError('请检查元件属性 ' + ', '.join(sorted(set(spec) - keys)))
+            raise ValueError('Unknown properties: ' + ', '.join(sorted(set(spec) - keys)))
         xywh = [number(spec[key], key in 'wh') for key in 'xywh']
         uid, style, sid = [self.new_id() for _ in range(3)]
         self.refs.append(pair(3, uid))
@@ -144,7 +144,7 @@ class Page:
         else:
             oid, old_style, old_sid = 17, 32, 33
             if type(spec.get('bold', False)) is not bool:
-                raise ValueError('粗体属性须为布尔值')
+                raise ValueError('Expected a boolean for bold')
             obj = obj.replace(pair(8, 203), self.text(spec.get('text', '')))
             obj = obj.replace(real(9.75), real(size * .75)).replace(color('333333'), color(fg))
             obj = obj.replace(pair(5, 400), pair(5, 600 if spec.get('bold') else 400))
@@ -154,7 +154,7 @@ class Page:
         for key, val in enumerate(xywh, 33):
             pos = attrs.index(pair(8, key) + integer(6)) + 8
             attrs = attrs[:pos] + real(val) + attrs[pos + 12:]
-        # 密集表单取消默认内边距，以元件坐标留白。
+        # Use coordinates for spacing.
         props = [prop(n, real(0)) for n in (11, 12, 13, 14)]
         props += [prop(2, real(size * .75)), prop(6, paint(fg)), prop(7, paint(bg)),
                   prop(8, paint(line or bg)), prop(15, real(1 if line else 0))]
@@ -174,36 +174,36 @@ class Page:
 
 
 def build(source, output):
-    spec = json.loads(source.read_text(encoding='utf-8'))
-    if not isinstance(spec, dict) or spec.get('fidelity') not in ('线稿图', '高保真原型'):
-        raise ValueError('先询问用户并确认保真度，填写 fidelity 为「线稿图」或「高保真原型」')
+    spec = json.loads(source.read_text(encoding='utf-8-sig'))
+    if not isinstance(spec, dict) or spec.get('fidelity') not in ('wireframe', 'high-fidelity', '\u7ebf\u7a3f\u56fe', '\u9ad8\u4fdd\u771f\u539f\u578b'):
+        raise ValueError('Confirm fidelity first: wireframe or high-fidelity')
     if set(spec) != {'fidelity', 'widgets'} or not isinstance(spec['widgets'], list) or not spec['widgets']:
-        raise ValueError('顶层仅填写 fidelity 和非空元件数组 widgets')
+        raise ValueError('Expected fidelity and a nonempty widgets array')
     if output.suffix.lower() != '.rp':
-        raise ValueError('请使用 .rp 扩展名')
+        raise ValueError('Use the .rp extension')
     page = Page(source.parent)
     for i, item in enumerate(spec['widgets'], 1):
         if not isinstance(item, dict):
-            raise ValueError(f'第 {i} 个元件应为对象')
+            raise ValueError(f'Widget {i} must be an object')
         try:
             page.add(item)
         except (ValueError, KeyError, TypeError, OSError) as err:
-            raise ValueError(f'第 {i} 个元件有误，请检查属性或路径 {err}') from err
+            raise ValueError(f'Check widget {i}: {err}') from err
     raw = page.render()
     with output.open('xb') as handle:
         handle.write(raw)
-    print(f"已生成{spec['fidelity']}，共 {len(page.objects)} 个元件。请在 Axure RP 11 中打开复核。")
+    print(f'Created {len(page.objects)} widgets. Verify in Axure RP 11.')
     print(dict(Counter(w['type'] for w in spec['widgets'])))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='页面描述文件')
-    parser.add_argument('output', type=Path, help='新建原型路径')
+    parser.add_argument('source', type=Path, help='Layout JSON')
+    parser.add_argument('output', type=Path, help='New project path')
     args = parser.parse_args()
     try:
         build(args.source, args.output)
     except FileExistsError:
-        sys.exit('目标文件已存在，请换用新文件名。')
+        sys.exit('Output already exists. Choose a new name.')
     except (ValueError, OSError, zipfile.BadZipFile) as error:
         sys.exit(str(error))
