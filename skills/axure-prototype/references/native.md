@@ -1,44 +1,38 @@
-# 新建单页的原生元件生成方法
+# New single-page projects
 
-仅在用户已明确保真度后使用。
+Confirm fidelity first. Use Python 3.9+ and only the bundled templates. RP 9 uses scripts/build_rp9.py with assets/rp9.zip and accepts box and image. RP 11 uses scripts/build_rp.py with assets/rp11.zip and also accepts field. Template builds are 9.0.0.3740 and 11.0.0.4150 respectively.
 
-九版使用 scripts/build_rp9.py 和 assets/rp9.zip，参数与下文相同，仅接受 box 和 image。不要直接运行含 field 的十一版示例。九版测试环境为 9.0.0.3740，须在九版打开确认。
-
-## 十一版
-
-脚本以本技能的固定 RP 11 模板组装新文件，依赖 Python 3.9 或更新版本的标准库。无需前一次会话的临时文件、旧原型或网络。模板来自 RP 11.0.0.4150 的练习工程，格式兼容性以实际打开为准。不要把其他 .rp 传给脚本当模板。
-
-## 页面描述
-
-在任务目录创建 UTF-8 编码的 JSON 文件，保留为可修改的布局源。下面是用户已明确选择高保真时的表单片段。画线稿时要同时调整颜色、细节和图片占位，修改保真度字段本身不会自动改样式。
+Save the editable layout as UTF-8 JSON. This example works with both generators.
 
 ```json
 {
-  "fidelity": "高保真原型",
+  "fidelity": "high-fidelity",
   "widgets": [
     {"type":"box","x":0,"y":0,"w":480,"h":120,"bg":"f5f6fa"},
     {"type":"box","x":16,"y":16,"w":448,"h":88,"bg":"ffffff"},
-    {"type":"box","x":32,"y":44,"w":62,"h":32,"text":"订单号","size":14,"bold":true},
-    {"type":"field","x":102,"y":44,"w":230,"h":32,"hint":"  请输入订单号","line":"d9d9d9"},
-    {"type":"box","x":348,"y":44,"w":92,"h":32,"text":"搜索","bg":"322e96","fg":"ffffff"}
+    {"type":"box","x":32,"y":44,"w":76,"h":32,"text":"Order ID","bold":true},
+    {"type":"box","x":116,"y":44,"w":216,"h":32,"line":"d9d9d9"},
+    {"type":"box","x":348,"y":44,"w":92,"h":32,"text":"Search","bg":"322e96","fg":"ffffff"}
   ]
 }
 ```
 
-- 顶层仅有 `fidelity` 和非空 `widgets`。前者只能是「线稿图」或「高保真原型」。先取得用户选择，不能自行填值绕过询问。
-- 元件按从底层到顶层排列。每个元件都要有 `type,x,y,w,h`。左上角为原点，坐标非负，宽高为正，单位为逻辑像素。以首个背景矩形指定整体尺寸。
-- `box` 是原生矩形，可带单行居中文字 `text` 和布尔值 `bold`。适合标签、色块、分隔线与按钮外观。文字底色与父区域一致。左对齐的多行信息按行拆开，各自测宽并对齐左边缘。
-- `field` 是单行文本框，`hint` 是空值提示。密码类型、默认值、校验和交互在编辑器里设置。
-- 上述两种元件接受字号 `size`（默认 14）、前景色 `fg`、底色 `bg`、边框色 `line`。颜色用六位十六进制字符串。省略边框时矩形无边框，文本框默认浅灰框。
-- `image` 只另需 `src` 指向本地 PNG，路径相对于布局文件。按素材比例设置宽高，图像会嵌入原型。不要把整页截图放入此字段。
-- 分组、母版、圆角、真实下拉列表、复选框、动态面板、中继器、事件及跨页跳转要在编辑器中补齐。脚本只新建单页，不读写已有工程。
+- Use only fidelity (wireframe or high-fidelity) and a nonempty widgets array. Changing fidelity alone does not restyle a layout.
+- Draw back to front. Start with a full-size background. Supply type, nonnegative x and y from the top left and positive w and h in logical pixels.
+- A box supports centered single-line text and boolean bold. Match its background to its parent. Split multiline labels into measured rows.
+- For RP 11 replace the empty box with a field and add hint for placeholder text. Set passwords, values, validation and actions in the editor.
+- Both accept size (default 14), fg, bg and line as applicable. Colors use six hex digits. Boxes default to no border and fields to a light gray border.
+- For image provide src relative to the layout file pointing to a local PNG. Preserve aspect ratio. Never use an entire screenshot.
+- Finish groups, masters, rounded corners, dropdowns, checkboxes, dynamic panels, repeaters and navigation in the editor.
 
-## 执行
+From the skill directory, substitute absolute project paths and the matching script. Use a fresh output name for each revision.
 
-将下列路径换成实际技能和工作目录的绝对路径。命令不覆盖已有文件，修订时换新文件名。
-
-```sh
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/axure-prototype/scripts/build_rp.py" "/工作目录/布局.json" "/工作目录/原型.rp"
+```powershell
+py -3 .\scripts\build_rp9.py "C:\Work\layout.json" "C:\Work\draft.rp"
 ```
 
-脚本会报告元件类型和数量。完成后在 Axure RP 11 打开复核，必要时重命名页面、分组、微调并保存。若提示加载错误，取消打开、保留用户文件、检查随附模板是否完整并在新文件上重试。仍不兼容则切换到编辑器原生绘制，不能用截图替代。
+```sh
+python3 scripts/build_rp.py "/path/to/layout.json" "/path/to/draft.rp"
+```
+
+Open the file in the selected editor. Check layers, rename and group as needed. If loading fails, cancel, preserve originals, check template integrity and retry with a new output. If incompatible, draw directly in the editor.

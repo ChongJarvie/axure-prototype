@@ -1,16 +1,11 @@
-# Axure 实操与验收
+# Editor review
 
-## 先看画布和图层
-
-- 在电脑上新建文档或打开指定项目后，先看窗口标题和标尺原点。缩放会改变画布可见原点。不要沿用上一轮的屏幕坐标。多窗口操作后若标题变成“未命名”或其他文件，先重新定位目标再编辑。
-- 从截图取控件高度、对齐线与间距。之前的订单页截图为 2880 × 1432，在 1440 × 716 的逻辑画布下，导航高 42、内容左右边距 40、输入框高 26。这组值只适合该例。
-- 粘贴独立图片时检查横纵坐标是否为负。编辑字号前确认焦点在工具栏的数字框，避免把字号粘到画布上。保存后核对标题、路径和文件大小。
-- 登录框用原生文本框。将提示写入提示属性，密码框单独设为密码类型。预览只用虚构信息，验证密码遮罩和输入提示。
-- 后台列表先确定列宽。订单摘要可跨列，表头和明细复用同一组列起点。长商品名、时间、混排编号、中文冒号容易换行。先检查内边距，再加宽标签，不要单靠缩小字号解决。悬浮客服不能盖住最后一列。
-
-## 验收范围
-
-1. 以 100% 检查文字，再缩放到整页核对边界。大纲中应能分别点选导航项、筛选框、订单字段和按钮。双击文字核对可编辑性，退出时不保留测试文字。必要时保存副本、关闭并重开。
-2. 要求可复用组件时，在组件面板确认实例关系。需要批量数据时检查中继器数据和行模板。样式相似、多个独立矩形或组合都不能证明存在组件实例。
-3. 要求交互时，从 Axure 预览实际测试。以列表为例，检查搜索命中、无结果、重置、勾选后的已选数和批量按钮状态。切换标签后依需求核对选中状态。只模拟付款和业务提交，不操作真实订单。
-4. 记录已通过的项目与未验证部分。元件数量只证明结构。能打开、能编辑、能预览、动作生效需要分别取证。
+- Check the title, active document, ruler origin and zoom after changing windows. Locate controls again for each build. RP 9 commonly places pages, outline, libraries and masters on the left and style, interactions and notes on the right.
+- Check Windows display scaling and font substitution. Inspect pasted assets for negative positions. Focus the toolbar before changing font size. Verify the saved path and file size.
+- Derive grid spacing from the reference. For example, a 2880 by 1432 screenshot at double density represents 1440 by 716 logical pixels. Measure each new reference independently.
+- Use native login fields with hints and a password type. Preview masking with fictional credentials only.
+- Align headers and details to the same column starts. Check wrapping of long names, dates and multilingual identifiers. Adjust padding and width before reducing font size. Keep floating controls clear of the last column.
+- Inspect text at 100% and page boundaries at fit zoom. Select navigation, filters, fields and buttons separately in the outline. Test text editing and discard test edits. Save and reopen a copy when needed.
+- Verify component links in the appropriate panel and inspect repeater rows and data. Similar rectangles alone do not establish reuse.
+- Preview search hits, empty results, reset, selection counts, bulk actions and tab state when requested. Simulate payments and submissions without touching live records.
+- Record opening, editing, preview and interaction results separately. Widget counts verify structure only.
