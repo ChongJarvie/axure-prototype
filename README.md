@@ -1,40 +1,52 @@
-# Axure 原型绘制技能
+**English** | [简体中文](README.zh-CN.md)
 
-在 Codex 中根据需求或截图制作可编辑的 Axure RP 9 和 RP 11 原型。支持线稿图和高保真原型。
+# Axure Prototype for Codex
 
-## 安装
+Turn screenshots and requirements into editable Axure RP 9 or RP 11 projects on Windows and macOS. Choose a wireframe to review layout and flow, or a high-fidelity prototype to match visual details.
 
-复制下面这句话给 Codex。
+## Install
+
+Paste this into Codex.
 
 ```text
-请使用 $skill-installer 从 https://github.com/ChongJarvie/axure-prototype/tree/main/skills/axure-prototype 安装 axure-prototype 技能。
+Use $skill-installer to install https://github.com/ChongJarvie/axure-prototype/tree/main/skills/axure-prototype
 ```
 
-也可以在 macOS 或 Linux 终端用 Codex 自带的技能安装器执行以下命令。
+Alternatively, run one of the following commands with Git installed.
+
+**Windows · PowerShell**
+
+```powershell
+py -3 "$HOME\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo ChongJarvie/axure-prototype --path skills/axure-prototype --method git
+```
+
+**macOS · Terminal**
 
 ```sh
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo ChongJarvie/axure-prototype --path skills/axure-prototype
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo ChongJarvie/axure-prototype --path skills/axure-prototype --method git
 ```
 
-安装后新开一次对话。如未识别技能，重启 Codex。手动安装时，将仓库中的 `skills/axure-prototype` 整个目录复制到 `~/.codex/skills/` 下。已安装同名技能时请先备份自己的修改。
+If you set CODEX_HOME on Windows, replace the default .codex directory with that path. For manual installation copy [the skill folder](skills/axure-prototype) into ~/.codex/skills/. Back up local changes before updating. Restart Codex after installation.
 
-## 使用示例
+## Try it
 
-- `$axure-prototype 根据这张截图绘制可编辑原型。`
-- `$axure-prototype 使用 Axure 9 画一个后台概览页线稿，包含待办、营业额和常用操作。`
-- `$axure-prototype 使用 Axure 11 绘制高保真搜索表单，含订单号输入框和查询按钮。`
+- `$axure-prototype Create an editable prototype from this screenshot.`
+- `$axure-prototype Draw a dashboard wireframe in RP 9 with tasks and revenue cards.`
+- `$axure-prototype Build a high-fidelity order search form in RP 11.`
 
-绘制前先检查本地版本。只安装一个版本时默认使用它，多个版本且未指定时先询问。未明确保真度时先询问线稿或高保真。两项都缺失时一起问。
+The skill detects installed versions before drawing. It uses a single available version automatically and asks when multiple versions are available and none was specified. It asks about fidelity whenever the request leaves it open.
 
-## 环境与范围
+## Requirements and testing
 
-需要 Python 3.9 或以上版本。生成器仅用标准库，可在本地创建新的单页 .rp 文件，不会覆盖已有文件。内置自动检测脚本针对 macOS。查看、编辑及实机验证需要自行安装对应版本的 Axure RP。操作编辑器还需要 Codex 能访问桌面。
+Use Python 3.9+ and the matching Axure editor. Desktop automation needs desktop access. The generators use only the Python standard library and create new single-page files without overwriting existing projects.
 
-| 版本 | 脚本生成的原生元件 | 已测试环境 |
+| Editor | Generated widgets | Tested on macOS |
 | --- | --- | --- |
-| RP 9 | 矩形、文字、PNG 图片 | macOS 9.0.0.3740 |
-| RP 11 | 矩形、文字、输入框、PNG 图片 | macOS 11.0.0.4150 |
+| RP 9 | Rectangles, text, PNG images | 9.0.0.3740 |
+| RP 11 | Rectangles, text, text fields, PNG images | 11.0.0.4150 |
 
-复杂交互、动态面板、中继器和多页编辑需在编辑器中完成。生成器使用特定版本的模板，其他构建版本需实际打开检验。请勿直接覆盖原项目。本仓库不包含 Axure 软件、授权或用户业务原型。
+Windows detection checks registry entries and common installation folders, then reads executable versions using Windows PowerShell. Detection has been tested with simulated installations. Opening and editing on Windows still need verification on a Windows computer. Custom installations may require manual path selection.
 
-参见[技能说明](skills/axure-prototype/SKILL.md)及[页面描述格式](skills/axure-prototype/references/native.md)。
+Use the editor for interactions, dynamic panels, repeaters and multi-page changes. Verify other builds in the target editor. Axure software and licenses are separate.
+
+[Skill instructions](skills/axure-prototype/SKILL.md) · [Layout format](skills/axure-prototype/references/native.md)
