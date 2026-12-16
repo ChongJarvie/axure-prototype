@@ -22,17 +22,19 @@ Save the editable layout as UTF-8 JSON. This example works with both generators.
 - A box supports centered single-line text and boolean bold. Match its background to its parent. Split multiline labels into measured rows.
 - For RP 11 replace the empty box with a field and add hint for placeholder text. Set passwords, values, validation and actions in the editor.
 - Both accept size (default 14), fg, bg and line as applicable. Colors use six hex digits. Boxes default to no border and fields to a light gray border.
-- For image provide src relative to the layout file pointing to a local PNG. Preserve aspect ratio. Never use an entire screenshot.
+- For image provide src relative to the layout file pointing to a local PNG within the layout directory. Preserve aspect ratio. Never use an entire screenshot.
 - Finish groups, masters, rounded corners, dropdowns, checkboxes, dynamic panels, repeaters and navigation in the editor.
 
-From the skill directory, substitute absolute project paths and the matching script. Use a fresh output name for each revision.
+From the skill directory, substitute absolute paths and the matching script. First run with `--validate` to check the layout and PNG inputs without writing a project; fix all reported widget errors before generating. Use a fresh output name for each revision.
 
 ```powershell
+py -3 .\scripts\build_rp9.py "C:\Work\layout.json" --validate
 py -3 .\scripts\build_rp9.py "C:\Work\layout.json" "C:\Work\draft.rp"
 ```
 
 ```sh
+python3 scripts/build_rp.py "/path/to/layout.json" --validate
 python3 scripts/build_rp.py "/path/to/layout.json" "/path/to/draft.rp"
 ```
 
-Open the file in the selected editor. Check layers, rename and group as needed. If loading fails, cancel, preserve originals, check template integrity and retry with a new output. If incompatible, draw directly in the editor.
+Passing validation does not prove the editor can open the project or that the design matches the screenshot. Open the file in the selected editor. Check layers, rename and group as needed. If loading fails, cancel, preserve originals, check template integrity and retry with a new output. If incompatible, draw directly in the editor.

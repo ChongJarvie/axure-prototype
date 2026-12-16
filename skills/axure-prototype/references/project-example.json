@@ -1,0 +1,20 @@
+{
+  "scope": "表单管理：表单列表、新增弹窗与返回；示例状态尚未实际打开或验证",
+  "entry": "forms-list",
+  "target_version": 11,
+  "fidelity": "high-fidelity",
+  "editor": "pending",
+  "exclusions": ["其他业务模块和不同角色的页面"],
+  "states": [
+    {"id":"forms-list", "label":"表单列表", "kind":"page", "source":"inferred", "prototype":"pending", "note":"等待浏览目标站点"},
+    {"id":"add-dialog", "label":"新增表单弹窗", "kind":"dialog", "source":"inferred", "prototype":"pending", "note":"需点击新增确认实际字段和遮罩"},
+    {"id":"add-invalid", "label":"新增表单校验失败", "kind":"state", "source":"inferred", "prototype":"pending", "note":"在测试环境确认，不向线上发送请求"},
+    {"id":"forms-list-added", "label":"表单列表显示新增记录", "kind":"state", "source":"blocked", "prototype":"pending", "note":"线上不提交，只在副本模拟保存"}
+  ],
+  "flows": [
+    {"id":"open-add", "from":"forms-list", "action":"点击新增表单", "to":"add-dialog", "expected":"在原列表上打开弹窗，列表状态保留", "source":"inferred", "prototype":"pending", "note":"待实际回放"},
+    {"id":"cancel-add", "from":"add-dialog", "action":"点击取消", "to":"forms-list", "expected":"关闭弹窗，不添加记录", "source":"inferred", "prototype":"pending", "note":"待实际回放"},
+    {"id":"validate-add", "from":"add-dialog", "action":"缺少必填项时保存", "to":"add-invalid", "expected":"保留弹窗与输入，提示对应必填项", "source":"inferred", "prototype":"pending", "note":"在获授权测试环境检查，或在原型模拟"},
+    {"id":"save-add", "from":"add-dialog", "action":"填写示例数据并保存", "to":"forms-list-added", "expected":"关闭窗口，列表展示示例新增记录", "source":"blocked", "prototype":"pending", "note":"不提交线上数据；只在原型或获授权测试环境操作"}
+  ]
+}

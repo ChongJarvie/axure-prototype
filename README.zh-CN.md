@@ -2,7 +2,7 @@
 
 # Axure 原型绘制技能
 
-在 Codex 中根据需求或截图制作可编辑的 Axure RP 9 和 RP 11 原型。支持线稿图和高保真原型。
+在 Codex 中根据网页、需求或截图制作可编辑的 Axure RP 9 和 RP 11 原型。支持线稿图和高保真原型。
 
 ## 安装
 
@@ -32,7 +32,13 @@ py -3 "$HOME\.codex\skills\.system\skill-installer\scripts\install-skill-from-gi
 - `$axure-prototype 使用 Axure 9 画一个后台概览页线稿，包含待办、营业额和常用操作。`
 - `$axure-prototype 使用 Axure 11 绘制高保真搜索表单，含订单号输入框和查询按钮。`
 
-绘制前先检查本地版本。只安装一个版本时默认使用它，多个版本且未指定时先询问。未明确保真度时先询问线稿或高保真。两项都缺失时一起问。
+绘制前先检查本地版本。新建项目时，若只安装了一个受支持版本，默认使用它；两个都已安装但未指定时先询问。编辑已有项目时，优先使用已知兼容的版本。未明确保真度时先询问线稿或高保真。两项都缺失时一起问。
+
+## 按网站绘制整个项目
+
+`$axure-prototype 把 https://example.com/forms 的表单管理复刻为一个 RP 11 高保真项目。打开列表和新增表单弹窗，绘制可编辑字段，并做取消、校验和模拟保存后的列表回显。`
+
+需要能访问目标站点的浏览器，以及可操作对应版本 Axure 的电脑。技能会主动点击不会改变真实数据的入口，记录页面、弹窗与交互，再在同一个 `.rp` 内绘制和回放。不会为了探索而提交线上业务数据。详见[整站绘制流程和覆盖校验](skills/axure-prototype/references/project.md)。
 
 ## 环境与范围
 
@@ -44,5 +50,7 @@ py -3 "$HOME\.codex\skills\.system\skill-installer\scripts\install-skill-from-gi
 | RP 11 | 矩形、文字、输入框、PNG 图片 | macOS 11.0.0.4150 |
 
 复杂交互、动态面板、中继器和多页编辑需在编辑器中完成。生成器使用特定版本的模板，其他构建版本需实际打开检验。请勿直接覆盖原项目。本仓库不包含 Axure 软件、授权或用户业务原型。
+
+可以用 `--validate` 替代输出路径，预检布局但不生成原型。仓库根目录可用 `python -m unittest discover -s tests -v` 运行生成器测试。这些测试覆盖命令行和文件结构，不替代 Axure 编辑器实测。
 
 参见[技能说明](skills/axure-prototype/SKILL.md)及[页面描述格式](skills/axure-prototype/references/native.md)。
