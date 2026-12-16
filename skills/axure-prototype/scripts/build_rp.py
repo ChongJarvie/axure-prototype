@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Build a new single-page Axure project from the bundled template."""
-import argparse
 import base64
 import gzip
 import hashlib
 import json
-import math
 import re
 import struct
-import sys
 import uuid
 import zipfile
 from collections import Counter
 from pathlib import Path
+
+from layout import load_layout, run_cli
 
 
 def integer(n):
@@ -45,15 +44,8 @@ def length(raw):
     return integer(len(raw)) + raw
 
 
-def number(n, positive=False):
-    if type(n) not in (float, int) or not math.isfinite(n) or n < 0 or (positive and n == 0):
-        raise ValueError('Check position, dimensions and font size')
-    return float(n)
-
-
 class Page:
-    def __init__(self, folder):
-        self.folder = folder
+    def __init__(self):
         template = Path(__file__).resolve().parents[1] / 'assets' / 'rp11.zip'
         with zipfile.ZipFile(template) as archive:
             self.tpl = {k: archive.read(k) for k in archive.namelist()}
@@ -84,11 +76,8 @@ class Page:
             return value
         return self.text(value)
 
-    def image(self, uid, style, sid, xywh, source):
+    def image(self, uid, style, sid, xywh, png):
         x, y, w, h = xywh
-        png = (self.folder / source).read_bytes()
-        if not png.startswith(b'\x89PNG\r\n\x1a\n') or b'IEND' not in png[-12:]:
-            raise ValueError('Expected a local PNG file')
         obj = {
             'name-block': {'*type': 'text-block', 'text': '', 'property-dictionary': {
                 'type': 'label', 'diagram-object-id': pair(17, uid), 'parent-diagram-id': pair(17, 4)}},
@@ -110,23 +99,15 @@ class Page:
                 'Capabilities': integer(29) + bytes.fromhex('bf7e1effff6de575'), 'All': False}
         return header + pair(9, style) + self.text('Axure:Style')[4:] + self.encode(body)
 
-    def add(self, spec):
-        kind = spec.get('type')
-        allowed = {'box': {'text', 'bold'}, 'field': {'hint'}, 'image': {'src'}}
-        if kind not in allowed:
-            raise ValueError('Unsupported widget type')
-        keys = {'type', 'x', 'y', 'w', 'h'} | allowed[kind]
-        if kind != 'image':
-            keys.update(['fg', 'bg', 'line', 'size'])
-        if set(spec) - keys:
-            raise ValueError('Unknown properties: ' + ', '.join(sorted(set(spec) - keys)))
-        xywh = [number(spec[key], key in 'wh') for key in 'xywh']
+    def add(self, spec, png):
+        kind = spec['type']
+        xywh = [float(spec[key]) for key in 'xywh']
         uid, style, sid = [self.new_id() for _ in range(3)]
         self.refs.append(pair(3, uid))
         if kind == 'image':
-            self.objects.append(self.image(uid, style, sid, xywh, spec['src']))
+            self.objects.append(self.image(uid, style, sid, xywh, png))
             return
-        size = number(spec.get('size', 14), True)
+        size = float(spec.get('size', 14))
         fg, bg = spec.get('fg', '262626'), spec.get('bg', 'ffffff')
         line = spec.get('line', 'd9d9d9' if kind == 'field' else None)
         obj, attrs = self.tpl[kind], self.tpl[kind + '-style']
@@ -143,8 +124,6 @@ class Page:
                 tail = tail.replace(pair(tag, old), pair(tag, current))
         else:
             oid, old_style, old_sid = 17, 32, 33
-            if type(spec.get('bold', False)) is not bool:
-                raise ValueError('Expected a boolean for bold')
             obj = obj.replace(pair(8, 203), self.text(spec.get('text', '')))
             obj = obj.replace(real(9.75), real(size * .75)).replace(color('333333'), color(fg))
             obj = obj.replace(pair(5, 400), pair(5, 600 if spec.get('bold') else 400))
@@ -174,36 +153,18 @@ class Page:
 
 
 def build(source, output):
-    spec = json.loads(source.read_text(encoding='utf-8-sig'))
-    if not isinstance(spec, dict) or spec.get('fidelity') not in ('wireframe', 'high-fidelity', '\u7ebf\u7a3f\u56fe', '\u9ad8\u4fdd\u771f\u539f\u578b'):
-        raise ValueError('Confirm fidelity first: wireframe or high-fidelity')
-    if set(spec) != {'fidelity', 'widgets'} or not isinstance(spec['widgets'], list) or not spec['widgets']:
-        raise ValueError('Expected fidelity and a nonempty widgets array')
     if output.suffix.lower() != '.rp':
         raise ValueError('Use the .rp extension')
-    page = Page(source.parent)
-    for i, item in enumerate(spec['widgets'], 1):
-        if not isinstance(item, dict):
-            raise ValueError(f'Widget {i} must be an object')
-        try:
-            page.add(item)
-        except (ValueError, KeyError, TypeError, OSError) as err:
-            raise ValueError(f'Check widget {i}: {err}') from err
+    widgets = load_layout(source, 11)
+    page = Page()
+    for widget, png in widgets:
+        page.add(widget, png)
     raw = page.render()
     with output.open('xb') as handle:
         handle.write(raw)
     print(f'Created {len(page.objects)} widgets. Verify in Axure RP 11.')
-    print(dict(Counter(w['type'] for w in spec['widgets'])))
+    print(dict(Counter(widget['type'] for widget, _ in widgets)))
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='Layout JSON')
-    parser.add_argument('output', type=Path, help='New project path')
-    args = parser.parse_args()
-    try:
-        build(args.source, args.output)
-    except FileExistsError:
-        sys.exit('Output already exists. Choose a new name.')
-    except (ValueError, OSError, zipfile.BadZipFile) as error:
-        sys.exit(str(error))
+    run_cli(build, 11)
