@@ -1,6 +1,6 @@
 ---
 name: axure-prototype
-description: Create or edit native Axure RP prototypes from screenshots, requirements or text on Windows and macOS. Use for editable .rp projects, wireframes, forms and high-fidelity replicas in RP 9 and 11. Check installed versions and confirm fidelity before drawing. Skip for standalone websites, image generation, screenshot analysis or advice alone.
+description: Create or edit native Axure RP prototypes from websites, screenshots or requirements on Windows and macOS. Use for editable .rp projects, wireframes, interactive multi-page projects, forms and high-fidelity replicas in RP 9 and 11. Confirm the target version and fidelity before drawing. Skip for standalone websites, image generation, screenshot analysis or advice alone.
 ---
 
 # Axure Prototype
@@ -11,11 +11,14 @@ For each new drawing, redraw or edit, run [the detector](scripts/detect_axure.py
 
 Verify custom paths or conflicting results manually using file properties or bundle metadata. Ignore installers, caches, file associations and past sessions. Count multiple copies of the same major version once.
 
-- Honor an explicit available version. Otherwise use the only installed version automatically. If several are installed, list them and ask which to use, even for an existing project.
-- If no version is found, the requested version is unavailable or the project is incompatible, explain the issue and ask how to proceed. Never silently install, upgrade or switch versions.
-- If fidelity is missing, ask in the user's language, “Would you like a wireframe for layout and flow or a high-fidelity prototype matching colors, typography and details?” Offer both choices. Ask both missing questions together. Wait for a clear answer before launching Axure, opening projects, generating files or sketching. Never infer a choice from silence.
-- Low fidelity or grayscale structure means wireframe. Pixel-perfect visual reproduction means high fidelity. A colorful screenshot, attachment text, native widgets or requested interactions alone do not determine fidelity. Produce separate versions if both are requested.
-- Preserve explicit choices during revisions of the same project unless changed. For a new project ask again unless the user explicitly refers to a known choice. Skip these questions for maintenance, inspection and advice.
+- Honor an explicit available version. For a new project, use the only installed supported version (9 or 11) automatically; ask if both are available and no version was chosen. For an existing project, prefer its known compatible version; ask if compatibility is unclear. Do not infer compatibility from the filename.
+- If the target editor is unavailable or desktop access is missing, explain what cannot be verified. Offer a structurally checked but unverified single-page draft only when the request fits the generator. Get agreement and an explicit target version before generating in that mode. Do not install, upgrade, switch versions, or replace the file with HTML without the user's direction.
+- Ask in the user's language about fidelity only when it is unclear: wireframe for layout and flow, or high fidelity for a close visual match. Combine the version and fidelity questions if both are missing. Identify requirements while waiting, but do not draw, open the editor, or write project files before resolving the choices.
+- A screenshot alone does not choose fidelity or interactions. Treat “wireframe,” “线框图,” and “线稿” as low fidelity, and an explicit request for close visual reproduction as high fidelity. Preserve explicit choices in revisions to the same project. Produce separate versions if both are requested.
+
+## Whole-site and multi-page projects
+
+When asked to recreate a site, module, or connected flow, follow [the website-to-project workflow](references/project.md). Open the supplied site in a permitted browser and actively inspect reachable pages and non-mutating UI states. A list and its add/edit dialog may share one URL and still require separate capture and preview. Map the observed flows, then build them in **one** editable Axure project with the matching desktop editor. Do not write to the source site while exploring. Report access or verification gaps rather than claiming complete coverage.
 
 ## Build and verify
 
@@ -23,6 +26,6 @@ Verify custom paths or conflicting results manually using file properties or bun
 2. Identify pages, states, interactions and logical dimensions. Establish navigation, margins and alignment before placing widgets. Check display scaling and canvas zoom. Avoid assuming a fixed screenshot scale.
 3. Use grayscale outlines and placeholders for wireframes. For high fidelity match fonts, weights, spacing, colors, assets and control states. Treat interaction scope separately.
 4. Deliver editable native .rp files. Keep text, controls, buttons, badges and records independently editable. Reserve images for actual artwork. Never flatten a page or section into a screenshot or substitute a website.
-5. For new static pages follow [the layout guide](references/native.md). Use build_rp9.py for RP 9 and build_rp.py for RP 11. RP 9 fields require the editor. Use the matching editor for other versions, existing projects, multiple pages, reusable components, groups and interactions. Preserve existing behavior. Verify actual component instances and repeater data.
+5. For new static pages follow [the layout guide](references/native.md). Validate the layout with the matching generator before writing a fresh draft. RP 9 fields require the editor. Use the matching editor for other versions, existing projects, multiple pages, reusable components, groups and interactions. Preserve existing behavior. Verify actual component instances and repeater data.
 6. Follow [the review checklist](references/checks.md). Open the delivered file in the target editor whenever possible. Distinguish structural checks from editor and preview tests. Report unverified features explicitly.
-7. Reply in the user's language with a link to the absolute .rp path, fidelity, tested behavior and static limitations. Keep user data out of shared templates.
+7. Deliver the actual .rp file via an attachment or a link the user can open. State the target version, fidelity, verified behavior and limitations in the user's language. Keep user data out of shared templates.
