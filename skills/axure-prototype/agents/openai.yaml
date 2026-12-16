@@ -1,4 +1,4 @@
 interface:
-  display_name: "Axure 原生原型绘制"
-  short_description: "先检测 Axure 版本并确认保真度，再用原生元件绘制可编辑原型"
-  default_prompt: "请用 $axure-prototype 根据我的需求绘制可编辑的 Axure 原型，先检测已安装版本，多版本未指定时询问，保真度未明确时也先问我。"
+  display_name: "Axure Prototype"
+  short_description: "Create editable Axure RP wireframes and high-fidelity prototypes"
+  default_prompt: "Use $axure-prototype to build an editable prototype. Check installed versions first and ask about any missing version choice or fidelity."
