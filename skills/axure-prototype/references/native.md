@@ -25,7 +25,7 @@ Save the editable layout as UTF-8 JSON. This example works with both generators.
 - For image provide src relative to the layout file pointing to a local PNG within the layout directory. Preserve aspect ratio. Never use an entire screenshot.
 - Finish groups, masters, rounded corners, dropdowns, checkboxes, dynamic panels, repeaters and navigation in the editor.
 
-From the skill directory, substitute absolute paths and the matching script. First run with `--validate` to check the layout and PNG inputs without writing a project; fix all reported widget errors before generating. Use a fresh output name for each revision.
+From the skill directory, substitute absolute paths and the matching script. First run with `--validate` to check the layout and PNG inputs without writing a project; fix all reported widget errors before generating. 首次生成时使用未占用的输出路径。已有工程只在同一个工作稿中修改。
 
 ```powershell
 py -3 .\scripts\build_rp9.py "C:\Work\layout.json" --validate
