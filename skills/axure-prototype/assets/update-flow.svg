@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="142" viewBox="0 0 880 142" role="img" aria-labelledby="title">
+  <title id="title">备份原件，在副本里修改，重新打开检查，更新原文件</title>
+  <rect width="880" height="142" rx="14" fill="#f6f8fc"/>
+  <g fill="none" stroke="#3264db" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(87 26)">
+      <rect x="4" y="10" width="26" height="31" rx="4" fill="#dfe9ff"/>
+      <rect x="13" y="2" width="26" height="31" rx="4" fill="#fff"/>
+      <path d="M20 13h12m-12 7h8"/>
+    </g>
+    <g transform="translate(307 26)">
+      <path d="M22 5H8a4 4 0 0 0-4 4v26a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4V22" fill="#dfe9ff"/>
+      <path d="m14 29 2-8L34 3q2-2 4 0l3 3q2 2 0 4L23 28Z" fill="#fff"/>
+      <path d="m30 7 7 7"/>
+    </g>
+    <g transform="translate(527 26)">
+      <circle cx="19" cy="18" r="16" fill="#dfe9ff"/>
+      <path d="M31 30l10 10M11 18l6 6 10-11"/>
+    </g>
+    <g transform="translate(747 26)" stroke="#087e64">
+      <circle cx="22" cy="21" r="19" fill="#d6f5e9"/>
+      <path d="m12 21 7 7 13-14" stroke-width="3.3"/>
+    </g>
+    <path stroke="#98a7be" stroke-width="2" d="M201 63h36m-7-7 7 7-7 7M421 63h36m-7-7 7 7-7 7M641 63h36m-7-7 7 7-7 7"/>
+  </g>
+  <g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="21" font-weight="500" text-anchor="middle" fill="#213251">
+    <text x="110" y="106">备份原件</text>
+    <text x="330" y="106">在副本里修改</text>
+    <text x="550" y="106">重新打开检查</text>
+    <text x="770" y="106">更新原文件</text>
+  </g>
+</svg>
