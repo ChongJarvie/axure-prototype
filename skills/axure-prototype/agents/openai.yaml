@@ -1,4 +1,6 @@
 interface:
-  display_name: "Axure Prototype"
-  short_description: "Create editable Axure RP wireframes and high-fidelity prototypes"
-  default_prompt: "Use $axure-prototype to build an editable prototype. Check installed versions first and ask about any missing version choice or fidelity."
+  display_name: "Axure 原型绘制｜根据需求、图片绘制"
+  short_description: "根据文字、截图或网页绘制可编辑的 Axure 原型，也能给已有工程增页和补充交互"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  default_prompt: "使用 $axure-prototype 绘制可编辑的 Axure 原型，没有参考图或设计链接时沿用 Arco Design 规范。"
