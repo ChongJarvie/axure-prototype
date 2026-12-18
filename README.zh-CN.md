@@ -1,113 +1,120 @@
-<img src="skills/axure-prototype/assets/icon.png" width="64" alt="Axure 原型绘制">
+<p align="center"><img src="skills/axure-prototype/assets/icon.png" width="68" alt="Axure Prototype"></p>
 
-# Axure 原型绘制｜根据需求、图片绘制
+<h1 align="center">Axure Prototype · 用一句需求画出可编辑的原型</h1>
 
-[English](README.en.md) · Axure RP 9 / 11 · Windows / macOS
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#快速开始">快速开始</a> · <a href="#使用示例">使用示例</a> · <a href="#功能与环境">功能与环境</a> · <a href="#常见问题">常见问题</a></p>
 
-在 Codex 里输入 `$axure-prototype`，再说一句你想画什么。完成后，你会拿到一个能在 Axure 里继续修改的 `.rp` 文件。
+**Axure Prototype** 是一个能把文字需求、截图和网页转成原生 Axure 工程的 AI 技能（Skill）。把需求发给 Codex 或 WorkBuddy，拿到 `.rp` 后，你可以在 Axure 里单独修改标题、按钮、表格内容和状态标签。
 
-## 安装
+**新工程默认生成 RP 9，也支持 RP 11。** 生成静态页只需要完整技能包和 Python 3.9+，电脑上没装 Axure 也能画。
 
-复制下面这句话给 Codex。
+## 先看成品
+
+> $axure-prototype 画一个宽 1000 像素的订单管理页。顶部放深蓝色导航，右侧放「导出」和「新建订单」。表格放四笔示例订单，用不同颜色区分待发货、待付款和已完成。只画静态页面。
+
+![订单管理页布局示意，包含导航、操作按钮和四笔订单](skills/axure-prototype/assets/examples/orders.svg)
+
+[**下载 RP 9 示例**](skills/axure-prototype/assets/examples/orders.rp?raw=true) · [查看布局源文件](skills/axure-prototype/assets/examples/orders.json)
+
+这个示例由 **50 个独立元件**组成。打开文件，试着把第一行的「待发货」改成「已发货」，再把「导出」移到另一侧。上图由同一份布局数据生成，实际字体和间距以 Axure 打开后的效果为准。
+
+## 快速开始
+
+### 1. 安装技能
+
+**Codex 用户**可直接发送下面这句话。
 
 ```text
 请使用 $skill-installer 从 https://github.com/ChongJarvie/axure-prototype/tree/main/skills/axure-prototype 安装 axure-prototype 技能。
 ```
 
-<details>
-<summary>手动安装和命令行安装</summary>
+**WorkBuddy 用户或手动安装**时，下载[项目压缩包](https://github.com/ChongJarvie/axure-prototype/archive/refs/heads/main.zip)，解压后将 `skills/axure-prototype` 整个文件夹放入客户端的技能目录，确保客户端可以运行本地 Python 脚本。Codex 的默认位置是 `~/.codex/skills/axure-prototype/`。更新前请备份自己的修改。
 
-也可以在 macOS 终端用 Codex 自带的技能安装器执行以下命令。
+<details>
+<summary>命令行安装与环境自检</summary>
+
+使用 Codex 自带的安装器。在 macOS 终端运行
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo ChongJarvie/axure-prototype --path skills/axure-prototype
 ```
 
-Windows 用户也可在 PowerShell 中运行以下命令。
+在 Windows 的 PowerShell 中运行以下命令。此方式需要 Git，若自定义了 `CODEX_HOME`，请相应替换默认目录。
 
 ```powershell
 py -3 "$HOME\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo ChongJarvie/axure-prototype --path skills/axure-prototype --method git
 ```
 
-此命令要求安装 Git，使用自定义 CODEX_HOME 时请替换默认目录。安装后新开一次对话。如未识别技能，重启 Codex。手动安装时，将仓库中的 `skills/axure-prototype` 整个目录复制到 `~/.codex/skills/` 下。已安装同名技能时请先备份自己的修改。
+进入包含 `SKILL.md` 的技能目录，运行 `python3 scripts/workflow.py start`。Windows 使用 `py -3 scripts/workflow.py start`。自检会核对模板并列出已安装的版本，不启动 Axure。看到 `{}` 表示未检测到编辑器，仍可生成静态页。
 
 </details>
 
-## 参考网页绘制多页原型
+### 2. 画第一张原型
 
-> $axure-prototype 参考我提供的网页链接，把订单列表、详情和新增弹窗画进同一个 RP 9 工程，做成高保真原型。用示例数据演示保存，不要修改线上订单。
+安装后新开对话。可以直接复制这条需求，或把页面名称和字段换成自己的。
 
-## 试试这样说
+```text
+$axure-prototype 画一张供应商管理页，宽 1336 像素。
+上方放名称搜索框和地区筛选，表格显示供应商、联系人、所在地区和合作状态。
+填入五行虚构数据，先给我静态 .rp 文件。
+```
 
-**只有想法，没准备参考图**
+没有参考图时，技能默认按 Arco Design 的颜色、字号和间距绘制高保真页面。只想讨论布局时，加一句「用灰色线框图」。
 
-> $axure-prototype 帮我画一个供应商管理页，宽 1336 像素。能按名称搜索、按地区筛选。每行显示供应商、联系人和合作状态。
+### 3. 收到文件，按需验收
 
-没有截图或设计链接时，默认按 Arco Design 的样式绘制。配置好个人组件库后，还能直接复用其中的按钮和输入框。你不用逐个指定颜色和字号。
+技能先检查布局和输出文件，再给出 `.rp`。如果可以操作 Axure，会先问你是否需要核对画面或交互。你同意后才执行验收。未检测到可用的编辑器时自动跳过。
 
-**有截图，想照着画**
+## 使用示例
 
-> $axure-prototype 按这张截图画一个宽 900 像素的弹窗。用灰色线框就行，我想先看看布局。
-
-附上截图或设计链接即可。如果希望连颜色、字体和间距也尽量一致，把最后一句换成「尽量和原图一样」。
-
-**有旧文件，想加一页**
-
-> $axure-prototype 在附件的「供应商管理.rp」里加一个「供应商详情」页。点击列表中的供应商名称就能进入详情，点「返回」回到列表。
-
-想让按钮能点，直接说清楚**点哪里、点完发生什么**。如果只想看页面长什么样，描述布局就够了。
-
-## 修改旧文件时，原来的内容怎么办？
-
-![先备份原件，在副本里修改，重新打开检查，确认无误后更新原文件](skills/axure-prototype/assets/update-flow.svg)
-
-默认保留原文件名和位置。更新后会再打开检查一次，确认无误才清理临时备份。如果检查没通过，或者期间有人改了原文件，会先保留备份，避免覆盖新的改动。
-
-**想同时保留新旧两版？** 在需求里加一句「另存为供应商管理第二版，保留原文件」。
-
-## 两个实用小提示
-
-- **准备复制到其他工程？** 加一句「这页要能整页复制」。技能会把页面复制到空白页，检查文字、按钮和列表是否一起显示。
-- **第一次看到 Axure 自动打开？** 复用组件、修改旧文件和检查画面时，Codex 会打开 Axure 操作。你不需要自己拖动元件。
-
-<details>
-<summary>换电脑时需要准备什么？</summary>
-
-在新电脑上安装 Axure RP 9 或 11 和 Python 3.9 或更高版本，然后按需复制下面两项。`~` 代表你的用户主目录。
-
-| 需要复制的内容 | 放到哪里 |
+| 你手上有什么 | 可以直接发给助手的需求 |
 | --- | --- |
-| 完整的技能文件夹 | `~/.codex/skills/axure-prototype/` |
-| Arco Design 组件库文件 | `~/.codex/axure-libraries/arco/ArcoDesign_Axure_Component.rp` |
+| 页面截图 | 按附件还原这个邀请成员弹窗，宽 480 像素，保留原图的配色和间距。请生成 RP 11，姓名和邮箱用原生输入框。 |
+| 一段业务流程 | 画订单列表和详情两页。点订单编号进入详情，点「返回」回到列表，保留原筛选条件。 |
+| 可访问的网页 | 参考我提供的链接，把列表和新增弹窗画进同一个工程。用示例数据演示保存，不提交真实订单。 |
+| 已有工程 | 在「供应商管理.rp」中新增详情页，沿用原导航。另存为「供应商管理第二版.rp」，保留原件。 |
+| 多个工程 | 把「订单.rp」和「设置.rp」按顺序并入「首页.rp」，保留同名页面，另存为「管理后台.rp」。 |
 
-组件库可选，安装包仅包含组件索引和样式参数。只提供文字需求时，新工程优先使用与组件库匹配的 Axure RP 9。
+需要交互时，写清楚**点哪里、发生什么、哪些状态要保留**。参考网页时，技能只探索当前账号可访问的内容，不提交真实业务数据。
 
-</details>
+## 功能与环境
 
-[查看组件清单](skills/axure-prototype/references/arco.md) · [查看交付前的检查项](skills/axure-prototype/references/checks.md) · [查看技能规则](skills/axure-prototype/SKILL.md)
-
-<details>
-<summary>网站绘制范围和测试环境</summary>
-
-## 按网站绘制整个项目
-
-`$axure-prototype 把 https://example.com/forms 的表单管理复刻为一个 RP 11 高保真项目。打开列表和新增表单弹窗，绘制可编辑字段，并做取消、校验和模拟保存后的列表回显。`
-
-需要能访问目标站点的浏览器，以及可操作对应版本 Axure 的电脑。技能会主动点击不会改变真实数据的入口，记录页面、弹窗与交互，再在同一个 `.rp` 内绘制和回放。不会为了探索而提交线上业务数据。详见[整站绘制流程和覆盖校验](skills/axure-prototype/references/project.md)。
-
-## 环境与范围
-
-需要 Python 3.9 或以上版本。生成器仅用标准库，可在本地创建新的单页 .rp 文件，不会覆盖已有文件。支持 macOS 和 Windows 版本检测。Windows 通过注册表、常见安装目录和程序文件版本识别，已做模拟测试，尚未在 Windows 实机验证。自定义安装路径可能需要手动确认。查看、编辑及实机验证需要自行安装对应版本的 Axure RP。操作编辑器还需要 Codex 能访问桌面。
-
-| 版本 | 脚本生成的原生元件 | 已测试环境 |
+| 任务 | 技能包和 Python 3.9+ | 需要 Axure 和桌面操作权限 |
 | --- | --- | --- |
-| RP 9 | 矩形、文字、PNG 图片 | macOS 9.0.0.3740 |
-| RP 11 | 矩形、文字、输入框、PNG 图片 | macOS 11.0.0.4150 |
+| 生成 RP 9 | 文字、矩形、PNG 图片 | 可输入的原生表单控件 |
+| 生成 RP 11 | 同上，另支持原生输入框 | 密码模式、输入校验等行为 |
+| 批量绘制与合并 | 批量生成独立单页，检查版本和重复文件，准备备份和导入清单 | 将页面导入同一工程，处理页面和组件冲突 |
+| 修改和交互 | 生成新增页面的静态部分 | 修改旧页、复用原生组件、配置跳转、动态面板和中继器 |
+| 检查结果 | 布局预检、文件存在性和版本检查 | 查看画面、重开工程、预览和交互测试 |
 
-复杂交互、动态面板、中继器和多页编辑需在编辑器中完成。生成器使用特定版本的模板，其他构建版本需实际打开检验。请勿直接覆盖原项目。本仓库不包含 Axure 软件、授权或用户业务原型。
+生成器只用 Python 标准库，自带两个版本的模板。新建项目可明确指定 RP 11，已有工程沿用原版本。支持 Windows 和 macOS。Windows 版本检测已做模拟测试，编辑器操作尚未在 Windows 实机验证。
 
-可以用 `--validate` 替代输出路径，预检布局但不生成原型。仓库根目录可用 `python -m unittest discover -s tests -v` 运行生成器测试。这些测试覆盖命令行和文件结构，不替代 Axure 编辑器实测。
+## 常见问题
 
-参见[技能说明](skills/axure-prototype/SKILL.md)及[页面描述格式](skills/axure-prototype/references/native.md)。
+**换电脑后要复制历史对话或组件库吗？**
 
-</details>
+不用。确保 `SKILL.md`、`scripts/`、`references/`、`assets/` 都在同一个技能目录。只有需要直接复用 Arco 原生组件时，才需要另行配置有权使用的[个人组件库](skills/axure-prototype/references/arco.md)。
+
+**没同意验收，为什么仍然打开了 Axure？**
+
+合并工程、制作交互和编辑旧文件本身需要使用编辑器。单纯生成静态页不会启动 Axure。绘制后的画面与交互验收由你决定。
+
+**修改旧工程会覆盖原件吗？**
+
+技能先备份原件，在工作稿里修改。跳过验收、验收未通过或原件被其他人修改时，保留工作稿和备份，不覆盖原件。若希望始终保留两版，直接指定「另存为」。
+
+**可以自己运行生成器吗？**
+
+可以。在技能目录运行下列命令，输出路径必须尚未被占用。Windows 将 `python3` 换为 `py -3`。
+
+```sh
+python3 scripts/build_rp9.py assets/examples/orders.json --validate
+python3 scripts/build_rp9.py assets/examples/orders.json orders.rp
+```
+
+## 更多文档
+
+[技能规则](skills/axure-prototype/SKILL.md) · [布局格式](skills/axure-prototype/references/native.md) · [组件样式](skills/axure-prototype/references/arco.md) · [多页工程](skills/axure-prototype/references/project.md) · [合并流程](skills/axure-prototype/references/merge.md) · [验收清单](skills/axure-prototype/references/checks.md)
+
+在仓库根目录运行 `python3 -m unittest discover -s tests -v` 可测试生成器和文件结构。模板对应的 macOS 版本为 RP 9.0.0.3740 和 RP 11.0.0.4150。
