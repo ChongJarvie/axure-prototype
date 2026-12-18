@@ -1,4 +1,15 @@
-# New single-page projects
+# 生成单页或多页的静态部分
+
+默认直接生成 RP 9，未安装 Axure 也可运行。仅在用户指定或原工程需要 RP 11 时加 `--version 11`。优先使用下列命令，目录须尚不存在，单页只传一个布局。所有布局先统一预检，再按参数顺序生成独立临时页。每个布局可按示例单独编写，图片相对于对应布局。多页继续执行[合并流程](merge.md)。下方单页命令用于单独排错或预检。
+
+```sh
+python3 scripts/workflow.py batch "/工作/临时页" "/工作/首页.json" "/工作/详情.json"
+```
+
+```powershell
+py -3 scripts/workflow.py batch "C:\工作\临时页" "C:\工作\首页.json"
+```
+
 
 Confirm fidelity first. Use Python 3.9+ and only the bundled templates. RP 9 uses scripts/build_rp9.py with assets/rp9.zip and accepts box and image. RP 11 uses scripts/build_rp.py with assets/rp11.zip and also accepts field. Template builds are 9.0.0.3740 and 11.0.0.4150 respectively.
 
@@ -37,4 +48,4 @@ python3 scripts/build_rp.py "/path/to/layout.json" --validate
 python3 scripts/build_rp.py "/path/to/layout.json" "/path/to/draft.rp"
 ```
 
-Passing validation does not prove the editor can open the project or that the design matches the screenshot. Open the file in the selected editor. Check layers, rename and group as needed. If loading fails, cancel, preserve originals, check template integrity and retry with a new output. If incompatible, draw directly in the editor.
+预检只检查布局与输入。静态页生成完成后直接给出链接，按主指南「交付与可选验收」决定是否询问，未经同意不要为检查而启动编辑器。获准验收后若打开失败，保留原件，检查模板和版本并用新路径重试。

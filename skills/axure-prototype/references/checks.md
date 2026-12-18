@@ -1,4 +1,6 @@
-# Editor review
+# 编辑器验收（仅在用户同意后执行）
+
+先遵循主指南「交付与可选验收」。没有可用编辑器或无桌面权限时跳过。用户未同意时，不执行下列重开、视觉核对、复制测试和预览。
 
 - Check the title, active document, ruler origin and zoom after changing windows. Locate controls again for each build. RP 9 commonly places pages, outline, libraries and masters on the left and style, interactions and notes on the right.
 - Check Windows display scaling and font substitution. Inspect pasted assets for negative positions. Focus the toolbar before changing font size. Verify the saved path and file size.
