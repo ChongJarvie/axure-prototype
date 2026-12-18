@@ -3,4 +3,4 @@ interface:
   short_description: "根据文字、截图或网页绘制可编辑的 Axure 原型，也能给已有工程增页和补充交互"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
-  default_prompt: "使用 $axure-prototype 绘制可编辑的 Axure 原型，没有参考图或设计链接时沿用 Arco Design 规范。"
+  default_prompt: "使用 $axure-prototype，先运行 scripts/workflow.py start。新建默认用代码生成 RP 9，合并先准备导入队列。未检测到 Axure 自动跳过验收，否则先交付再询问，获得同意后才验收。"
