@@ -162,7 +162,7 @@ def build(source, output):
     raw = page.render()
     with output.open('xb') as handle:
         handle.write(raw)
-    print(f'Created {len(page.objects)} widgets. Verify in Axure RP 11.')
+    print(f'已生成 RP 11 文件，共 {len(page.objects)} 个元件。未执行编辑器验收。')
     print(dict(Counter(widget['type'] for widget, _ in widgets)))
 
 

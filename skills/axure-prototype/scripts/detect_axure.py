@@ -104,6 +104,9 @@ def detect_windows(dirs, read_version=windows_version):
     return result
 
 
+def installed():
+    return detect_windows(windows_dirs()) if sys.platform == 'win32' else detect(candidates()) if sys.platform == 'darwin' else {}
+
+
 if __name__ == '__main__':
-    versions = detect_windows(windows_dirs()) if sys.platform == 'win32' else detect(candidates()) if sys.platform == 'darwin' else {}
-    print(json.dumps(versions, ensure_ascii=True, sort_keys=True, indent=2))
+    print(json.dumps(installed(), ensure_ascii=True, sort_keys=True, indent=2))
